@@ -342,7 +342,7 @@
             <span class="text-lg">👥</span>
           </div>
           <p id="stat-total" class="text-3xl font-black text-white mt-2">0</p>
-          <p class="text-[11px] text-zinc-500 mt-1">Google Accounts registered</p>
+          <p class="text-[11px] text-zinc-500 mt-1">Accounts registered</p>
         </div>
 
         <div class="glisse-card p-5 relative overflow-hidden group">
@@ -428,7 +428,7 @@
             <table class="w-full text-left border-collapse text-xs">
               <thead>
                 <tr class="border-b border-white/10 text-[11px] font-bold text-zinc-400 uppercase tracking-wider bg-white/[0.02]">
-                  <th class="py-3 px-4">User / Google Account</th>
+                  <th class="py-3 px-4">User / Email Account</th>
                   <th class="py-3 px-3 whitespace-nowrap" style="min-width: 105px;">Plan</th>
                   <th class="py-3 px-3 whitespace-nowrap">Device IP</th>
                   <th class="py-3 px-3 whitespace-nowrap">MAC Address</th>
@@ -438,7 +438,7 @@
                 </tr>
               </thead>
               <tbody id="accounts-tbody" class="divide-y divide-white/[0.05]">
-                <tr><td colspan="7" class="py-12 text-center text-zinc-500">Loading Google accounts...</td></tr>
+                <tr><td colspan="7" class="py-12 text-center text-zinc-500">Loading accounts...</td></tr>
               </tbody>
             </table>
           </div>
@@ -538,7 +538,7 @@
                     <input type="number" id="setting-trial" name="trialMinutes" value="60" required class="glisse-input w-full pr-14 font-bold text-emerald-400 text-sm" />
                     <span class="absolute right-3.5 top-2.5 text-xs font-bold text-zinc-500">Mins</span>
                   </div>
-                  <p class="text-[11px] text-zinc-500 mt-1">Duration of complimentary internet access per Google account.</p>
+                  <p class="text-[11px] text-zinc-500 mt-1">Duration of complimentary internet access per account.</p>
                 </div>
 
                 <div class="pt-3">
@@ -720,7 +720,7 @@
             </div>
 
             <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-xs text-zinc-400">
-              ✉️ Optional fallback delivery when users log in with email instead of One-Tap Google Account.
+              ✉️ Optional SMTP credentials for system email dispatch.
             </div>
           </div>
         </div>
@@ -752,7 +752,7 @@
                 <tr class="border-b border-white/10 text-[11px] font-bold text-zinc-400 uppercase tracking-wider bg-white/[0.02]">
                   <th class="py-3 px-4">Device IP</th>
                   <th class="py-3 px-3">MAC Address</th>
-                  <th class="py-3 px-3">Google Email</th>
+                  <th class="py-3 px-3">Email Address</th>
                   <th class="py-3 px-3">Action Event</th>
                   <th class="py-3 px-3">Timestamp</th>
                   <th class="py-3 px-4 text-right">Quick Action</th>
@@ -1196,7 +1196,7 @@
     function renderAccountsTable(accounts) {
       const tbody = document.getElementById('accounts-tbody');
       if (!accounts.length) {
-        tbody.innerHTML = '<tr><td colspan="7" class="py-12 text-center text-zinc-500">No registered Google accounts found</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="py-12 text-center text-zinc-500">No registered accounts found</td></tr>';
         return;
       }
 

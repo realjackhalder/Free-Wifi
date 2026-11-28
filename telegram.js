@@ -70,7 +70,7 @@ async function sendSlipNotification({ slipId, slipNum, email, ip, mac, amount, s
 `🧾 <b>Slip #${displayNum} • ${escapeHtml(cleanEmail)}</b>
 
 🧾 <b>Slip:</b> <code>Slip #${displayNum}</code>
-📧 <b>Google Email:</b> <code>${escapeHtml(cleanEmail)}</code>
+📧 <b>Email:</b> <code>${escapeHtml(cleanEmail)}</code>
 💰 <b>Amount:</b> <b>${escapeHtml(amount || 150)} Baht</b> (30-Day VIP)
 📱 <b>Device IP:</b> <code>${escapeHtml(ip || 'Unknown')}</code>
 🏷️ <b>MAC Address:</b> <code>${escapeHtml(mac || 'Unknown')}</code>
@@ -475,7 +475,7 @@ async function handleCallbackQuery(query, token) {
 `✅ <b>[PAYMENT APPROVED] — Slip #${displayNum}</b>
 
 🧾 <b>Slip Number:</b> <code>Slip #${displayNum}</code>
-📧 <b>Google Email:</b> <code>${cleanEmail}</code>
+📧 <b>Email:</b> <code>${cleanEmail}</code>
 💰 <b>Package:</b> <b>★ 30-Day VIP (Unlimited)</b>
 📱 <b>Device IP:</b> <code>${targetIp}</code>
 🏷️ <b>MAC:</b> <code>${slip.mac_address || 'Unknown'}</code>
@@ -515,7 +515,7 @@ async function handleCallbackQuery(query, token) {
 `❌ <b>[PAYMENT DECLINED] — Slip #${displayNum}</b>
 
 🧾 <b>Slip Number:</b> <code>Slip #${displayNum}</code>
-📧 <b>Google Email:</b> <code>${cleanEmail}</code>
+📧 <b>Email:</b> <code>${cleanEmail}</code>
 💰 <b>Status:</b> Payment slip was declined
 📱 <b>Device IP:</b> <code>${targetIp}</code>
 ⏰ <b>Declined Time:</b> ${timeStr}
@@ -588,7 +588,7 @@ async function sendFirestoreSlipNotification(token, chatId, slipId, email, amoun
 `🧾 <b>Slip #${displayNum} • ${escapeHtml(cleanEmail)}</b>
 
 🧾 <b>Slip Number:</b> <code>Slip #${displayNum}</code>
-📧 <b>Google Email:</b> <code>${escapeHtml(cleanEmail)}</code>
+📧 <b>Email:</b> <code>${escapeHtml(cleanEmail)}</code>
 💰 <b>Amount:</b> <b>${escapeHtml(amount || 150)} Baht</b> (30-Day VIP)
 📱 <b>Device IP:</b> <code>${escapeHtml(ip || 'Online Device')}</code>
 🏷️ <b>MAC Address:</b> <code>${escapeHtml(mac || 'Wi-Fi Client')}</code>

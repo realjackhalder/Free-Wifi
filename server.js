@@ -1,7 +1,7 @@
 // ============================================================================
 // Free Wi-Fi Captive Portal & Gateway Server
-// Authentication: Google Account (Sign in with Google)
-// Database: SQLite (wifi.db) for Google Accounts, Slips & IP Address Logs
+// Authentication: Direct Email (Captive-friendly, no popups or Google blocks)
+// Database: SQLite (wifi.db) for Email Accounts, Slips & IP Address Logs
 // Languages: Thai (ไทย) 🇹🇭 | Burmese (မြန်မာ) 🇲🇲 | English 🇬🇧
 // ============================================================================
 
@@ -560,10 +560,10 @@ userApp.post('/api/free-trial', async (req, res) => {
     if (!isValidEmail(email)) {
       return res.json({
         ok: false,
-        msg_th: 'กรุณาระบุบัญชี Google ให้ถูกต้อง (เช่น user@gmail.com)',
-        msg_mm: 'ကျေးဇူးပြု၍ မှန်ကန်သော Google အီးမေးလ် ရိုက်ထည့်ပါ',
-        msg_en: 'Please provide a valid Google email address',
-        msg: 'Invalid Google account email'
+        msg_th: 'กรุณาระบุอีเมลให้ถูกต้อง (เช่น user@example.com)',
+        msg_mm: 'ကျေးဇူးပြု၍ မှန်ကန်သော အီးမေးလ် ရိုက်ထည့်ပါ',
+        msg_en: 'Please provide a valid email address',
+        msg: 'Invalid email address'
       });
     }
 
@@ -574,15 +574,15 @@ userApp.post('/api/free-trial', async (req, res) => {
     const twentyFourHours = 24 * 60 * 60 * 1000;
     const settings = await db.getAllSettings();
 
-    // Check 24-hour trial quota for Google Account
+    // Check 24-hour trial quota for Email Account
     const existing = await db.getAccount(cleanEmail);
     if (existing && existing.lastTrialAt && now - existing.lastTrialAt < twentyFourHours) {
       const remainMins = Math.ceil((existing.lastTrialAt + twentyFourHours - now) / 60000);
       return res.json({
         ok: false,
-        msg_th: `บัญชี Google นี้รับสิทธิ์ฟรีแล้ววันนี้ ลองใหม่ในอีก ${remainMins} นาที`,
-        msg_mm: `ဤ Google အကောင့် ယနေ့ အခမဲ့ယူပြီးပါပြီ။ နောက်ထပ် ${remainMins} မိနစ်အကြာမှ ထပ်ကြိုးစားပါ`,
-        msg_en: `This Google account already claimed a trial today. Try again in ${remainMins} mins.`,
+        msg_th: `อีเมลนี้รับสิทธิ์ฟรีแล้ววันนี้ ลองใหม่ในอีก ${remainMins} นาที`,
+        msg_mm: `ဤအီးမေးလ် ယနေ့ အခမဲ့ယူပြီးပါပြီ။ နောက်ထပ် ${remainMins} မိနစ်အကြာမှ ထပ်ကြိုးစားပါ`,
+        msg_en: `This email already claimed a trial today. Try again in ${remainMins} mins.`,
         msg: `Trial already used today (${remainMins} mins remaining)`
       });
     }
@@ -623,10 +623,10 @@ userApp.post('/api/free-trial', async (req, res) => {
 
     return res.json({
       ok: true,
-      msg_th: 'เข้าสู่ระบบด้วย Google สำเร็จ! เปิดเน็ตฟรี 1 ชม. เรียบร้อยแล้ว',
-      msg_mm: 'Google ဖြင့် အောင်မြင်စွာ ဝင်ရောက်ပြီး ၁ နာရီ အခမဲ့ ဝိုင်ဖိုင် ဖွင့်လှစ်ပါပြီ!',
-      msg_en: 'Signed in with Google! Free 1-Hour Wi-Fi activated successfully!',
-      msg: 'Google Sign-In successful! Free 1-Hour Wi-Fi activated!',
+      msg_th: 'เชื่อมต่อสำเร็จ! เปิดเน็ตฟรี 1 ชม. เรียบร้อยแล้ว',
+      msg_mm: 'အောင်မြင်စွာ ချိတ်ဆက်ပြီး ၁ နာရီ အခမဲ့ ဝိုင်ဖိုင် ဖွင့်လှစ်ပါပြီ!',
+      msg_en: 'Connected successfully! Free 1-Hour Wi-Fi activated!',
+      msg: 'Connected successfully! Free 1-Hour Wi-Fi activated!',
       expiresAt: accountData.expiresAt
     });
   } catch (err) {
@@ -655,9 +655,9 @@ const handleBuyPackagePost = async (req, res) => {
     if (!isValidEmail(email)) {
       return res.json({
         ok: false,
-        msg_th: 'กรุณาระบุบัญชี Google ให้ถูกต้อง',
-        msg_mm: 'ကျေးဇူးပြု၍ မှန်ကန်သော Google အီးမေးလ် ရိုက်ထည့်ပါ',
-        msg_en: 'Invalid Google account email'
+        msg_th: 'กรุณาระบุอีเมลให้ถูกต้อง',
+        msg_mm: 'ကျေးဇူးပြု၍ မှန်ကန်သော အီးမေးလ် ရိုက်ထည့်ပါ',
+        msg_en: 'Invalid email address'
       });
     }
     if (!req.file) {
@@ -840,9 +840,9 @@ const handleBuyPackagePost = async (req, res) => {
 
     return res.json({
       ok: true,
-      msg_th: 'อัปโหลดสำเร็จ! ผูกบัญชี Google และเปิดแพ็กเกจ VIP 30 วัน เรียบร้อยแล้ว',
-      msg_mm: 'ဖိုင်တင်ပြီးပါပြီ! Google အကောင့်ဖြင့် ရက် ၃၀ VIP အင်တာနက် ရရှိပါပြီ',
-      msg_en: 'Upload successful! 30-Day VIP Unlimited Wi-Fi activated for your Google account!',
+      msg_th: 'อัปโหลดสำเร็จ! ผูกบัญชีอีเมลและเปิดแพ็กเกจ VIP 30 วัน เรียบร้อยแล้ว',
+      msg_mm: 'ဖိုင်တင်ပြီးပါပြီ! အီးမေးလ်ဖြင့် ရက် ၃၀ VIP အင်တာနက် ရရှိပါပြီ',
+      msg_en: 'Upload successful! 30-Day VIP Unlimited Wi-Fi activated for your email!',
       expiresAt: accountData.expiresAt
     });
   } catch (err) {
@@ -881,7 +881,7 @@ const handleSlipStatusGet = async (req, res) => {
 userApp.get('/api/slip-status', handleSlipStatusGet);
 adminApp.get('/api/slip-status', handleSlipStatusGet);
 
-// --- POST /api/login (Google Account Member Login / Device Switching) ---
+// --- POST /api/login (Email Account Member Login / Device Switching) ---
 userApp.post('/api/login', async (req, res) => {
   try {
     let { email, idToken } = req.body;
@@ -894,9 +894,9 @@ userApp.post('/api/login', async (req, res) => {
     if (!isValidEmail(email)) {
       return res.json({
         ok: false,
-        msg_th: 'กรุณาระบุบัญชี Google ให้ถูกต้อง',
-        msg_mm: 'ဖုန်း သို့မဟုတ် Google အီးမေးလ် မမှန်ကန်ပါ',
-        msg_en: 'Invalid Google account email'
+        msg_th: 'กรุณาระบุอีเมลให้ถูกต้อง',
+        msg_mm: 'အီးမေးလ် မမှန်ကန်ပါ',
+        msg_en: 'Invalid email address'
       });
     }
 
@@ -905,9 +905,9 @@ userApp.post('/api/login', async (req, res) => {
     if (!acc) {
       return res.json({
         ok: false,
-        msg_th: 'ไม่พบบัญชี Google นี้ในระบบ กรุณาสมัครแพ็กเกจหรือรับเน็ตฟรีก่อน',
-        msg_mm: 'ဤ Google အကောင့်ကို မတွေ့ရှိပါ၊ ကျေးဇူးပြု၍ ပထမဦးစွာ စာရင်းသွင်းပါ',
-        msg_en: 'Google account not found. Please claim a free trial or buy a package first.'
+        msg_th: 'ไม่พบบัญชีอีเมลนี้ในระบบ กรุณาสมัครแพ็กเกจหรือรับเน็ตฟรีก่อน',
+        msg_mm: 'ဤအီးမေးလ်အကောင့်ကို မတွေ့ရှိပါ၊ ကျေးဇူးပြု၍ ပထမဦးစွာ စာရင်းသွင်းပါ',
+        msg_en: 'Account not found. Please claim a free trial or buy a package first.'
       });
     }
 
@@ -982,8 +982,8 @@ userApp.post('/api/logout', async (req, res) => {
 
     return res.json({
       ok: true,
-      msg_th: 'ตัดการเชื่อมต่อและออกจากระบบ Google เรียบร้อยแล้ว',
-      msg_mm: 'Google အကောင့်မှ ထွက်ပြီး အဆက်အသွယ် ဖြတ်တောက်ပြီးပါပြီ',
+      msg_th: 'ตัดการเชื่อมต่อและออกจากระบบเรียบร้อยแล้ว',
+      msg_mm: 'အကောင့်မှ ထွက်ပြီး အဆက်အသွယ် ဖြတ်တောက်ပြီးပါပြီ',
       msg_en: 'Signed out and disconnected successfully',
       msg: 'Signed out and disconnected'
     });

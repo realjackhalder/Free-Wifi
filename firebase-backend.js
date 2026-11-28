@@ -113,6 +113,10 @@ function resolveStorage() {
  * Initialize Firebase Admin with service account JSON or environment variables
  */
 function initFirebase() {
+  if (process.env.LOCAL_ONLY === 'true' || process.env.DISABLE_FIREBASE === 'true') {
+    isInitialized = false;
+    return false;
+  }
   if (!admin) return false;
   if (admin.apps && admin.apps.length > 0) {
     isInitialized = true;
